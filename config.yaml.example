@@ -1,0 +1,100 @@
+# 价格监控配置文件示例
+# 复制此文件为 config.yaml 并进行配置
+
+# 监控产品列表
+products:
+  - name: "iPhone 15 Pro Max 256GB"
+    platforms:
+      - name: "tmall"
+        url: "https://detail.tmall.com/item.htm?id=你的商品ID"
+      - name: "jd"
+        url: "https://item.jd.com/你的商品ID.html"
+      - name: "pdd"
+        url: "https://mobile.yangkeduo.com/goods.html?goods_id=你的商品ID"
+      - name: "douyin"
+        url: "https://www.douyin.com/你的商品链接"
+  
+  - name: "小米14 Pro"
+    platforms:
+      - name: "tmall"
+        url: "https://detail.tmall.com/item.htm?id=你的商品ID"
+      - name: "jd"
+        url: "https://item.jd.com/你的商品ID.html"
+
+# 监控设置
+monitor:
+  # 检查间隔（分钟）
+  interval: 60
+  # 价格变动阈值（元），低于此值不通知
+  price_change_threshold: 5
+  # 截图超时时间（秒）
+  screenshot_timeout: 30
+
+# OCR 设置
+ocr:
+  # OCR引擎：paddleocr / easyocr / tesseract
+  engine: "paddleocr"
+  # 价格区域裁剪（相对于截图的坐标比例，用于提高识别精度）
+  # 格式: [left, top, right, bottom]，值为 0-1 的比例
+  crop_regions:
+    tmall: [0.3, 0.15, 0.7, 0.35]
+    jd: [0.2, 0.15, 0.6, 0.35]
+    pdd: [0.2, 0.2, 0.7, 0.4]
+    douyin: [0.2, 0.15, 0.6, 0.35]
+  # 价格正则表达式模式
+  price_patterns:
+    - "\\¥(\\d+[\\.]\\d{2})"
+    - "\\$(\\d+[\\.]\\d{2})"
+    - "(\\d+[\\.]\\d{2})"
+    - "(\\d+)"
+
+# 浏览器设置
+browser:
+  # 浏览器类型：chromium / firefox / webkit
+  type: "chromium"
+  # 是否无头模式（false=显示浏览器窗口，调试用）
+  headless: true
+  # 浏览器窗口大小
+  viewport:
+    width: 1280
+    height: 800
+  # User-Agent
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  # 页面加载超时（秒）
+  page_load_timeout: 30
+
+# 数据存储
+data:
+  # 价格历史数据库
+  db_path: "data/prices.db"
+  # 截图保存目录
+  screenshot_dir: "data/screenshots"
+  # 日志目录
+  log_dir: "data/logs"
+
+# 通知设置
+notification:
+  # 是否启用通知
+  enabled: true
+  # 通知方式：console / email / webhook / dingtalk / all
+  method: "console"
+  
+  # 邮件通知配置
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: ""
+    password: ""
+    from_addr: ""
+    to_addrs: []
+  
+  # Webhook 通知配置
+  webhook:
+    url: ""
+    method: "POST"
+    headers: {}
+  
+  # 钉钉机器人通知
+  dingtalk:
+    webhook_url: ""
+    secret: ""

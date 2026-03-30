@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Data & Logs
+data/prices.db
+data/screenshots/*.png
+data/logs/*.log
+*.log
+
+# Config (contains sensitive info)
+config.yaml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test files
+test_*.html
+test_*.yaml
+test_*.json
+
+# Temporary files
+*.tmp
+*.bak
+*.old
